@@ -22,11 +22,5 @@ main:
   - title: "Supervision"
     url: /supervision/
 
-  - title: "Certifications"
-    url: /certifications/
-
-  - title: "Academic CV"
-    url: /cv/
-
   - title: "Contact"
     url: /contact/
