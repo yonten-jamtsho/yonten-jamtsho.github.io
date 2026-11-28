@@ -1,4 +1,3 @@
-
 ---
 title: "Supervision"
 permalink: /supervision/
