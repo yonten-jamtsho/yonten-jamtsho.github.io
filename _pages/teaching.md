@@ -82,28 +82,23 @@ My teaching experience includes undergraduate courses in computer science, with 
 **Database Systems**
 
 - Programme: BSc in Computer Science
-- Institution: Sherubtse College, Royal University of Bhutan
 
 ### Spring 2017
 **Object-Oriented Programming Using Java**
 
 - Programme: BSc in Computer Science
-- Institution: Sherubtse College, Royal University of Bhutan
 
 ### Autumn 2016
 **Database Systems**
 
 - Programme: BSc in Computer Science
-- Institution: Sherubtse College, Royal University of Bhutan
 
 ### Spring 2016
 **Object-Oriented Programming Using Java**
 
 - Programme: BSc in Computer Science
-- Institution: Sherubtse College, Royal University of Bhutan
 
 ### Autumn 2015
 **Operating Systems**
 
 - Programme: Bachelor of Computer Science
-- Institution: Sherubtse College, Royal University of Bhutan
