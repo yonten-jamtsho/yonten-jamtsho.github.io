@@ -1,4 +1,3 @@
-
 ---
 title: "Academic Service"
 permalink: /academic-service/
