@@ -305,9 +305,15 @@
     }
   }
 
-  li {
-    white-space: nowrap;
-  }
+ li {
+  white-space: normal;
+  line-height: 1.5;
+}
+
+a {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
 
   a {
     display: block;
