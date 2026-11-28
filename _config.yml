@@ -13,10 +13,10 @@ title                    : "Yonten Jamtsho | Academic & Research Portfolio"
 title_separator          : "-"
 name                     : &name "Yonten Jamtsho"
 description              : &description "Academic profile, research, publications and scholarly contributions of Yonten Jamtsho"   # Update this with a general description of your site, this is the default if not overridden by a page
-url                      : https://yontenjamtsho.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
+url                      : https://yonten-jamtsho.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
-repository               : "yontenjamtsho/yontenjamtsho.github.io"
+repository               : "yontenjamtsho/yonten-jamtsho.github.io"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
@@ -29,7 +29,7 @@ author:
   bio              : "Academic | Researcher | Computing Educator"
   location         : "Bhutan"
   employer         : "Gyalpozhing College of Information Technology, Royal University of Bhutan"
-  uri              : "https://yontenjamtsho.github.io"
+  uri              : "https://yonten-jamtsho.github.io"
   email            : "yontenjamtsho.gcit@rub.edu.bt" 
 
   # Academic websites
