@@ -51,7 +51,18 @@ My academic responsibilities and professional interests encompass:
 
 For my publications and scholarly activities, please visit my academic profiles:
 
-- [Google Scholar](https://scholar.google.com/citations?user=_8IoUl0AAAAJ){:target="_blank"}{:rel="noopener noreferrer"}
-- [ORCID](https://orcid.org/0000-0001-5337-6149){:target="_blank"}{:rel="noopener noreferrer"}
+<ul>
+  <li>
+  <a href="https://scholar.google.com/citations?user=_8IoUl0AAAAJ"
+     target="_blank"
+     rel="noopener noreferrer">Google Scholar</a>
+</li>
+
+<li>
+  <a href="https://orcid.org/0000-0001-5337-6149"
+     target="_blank"
+     rel="noopener noreferrer">ORCID</a>
+</li>
+</ul>
 
 For academic enquiries and research collaboration, please feel free to [contact me](/contact/).
