@@ -12,6 +12,67 @@ I am an academic at **Gyalpozhing College of Information Technology (GCIT), Roya
 
 My academic work encompasses teaching, research, student supervision and the application of computing technologies to address practical challenges. I am particularly interested in developing intelligent, data-driven solutions through artificial intelligence and computational approaches.
 
+
+<h2>Research Impact and Citation Metrics</h2>
+
+<div class="research-metrics">
+
+  <div class="metric-card">
+    <h3>Scopus</h3>
+    <div class="metric-main">158</div>
+    <p>Total Citations</p>
+
+    <div class="metric-details">
+      <div>
+        <strong>149</strong>
+        <span>Cited Documents</span>
+      </div>
+      <div>
+        <strong>3</strong>
+        <span>Documents</span>
+      </div>
+      <div>
+        <strong>3</strong>
+        <span>h-index</span>
+      </div>
+    </div>
+
+    <a href="https://www.scopus.com/authid/detail.uri?authorId=57212500733"
+       target="_blank" rel="noopener noreferrer">
+       View Scopus Profile ↗
+    </a>
+  </div>
+
+  <div class="metric-card">
+    <h3>Google Scholar</h3>
+    <div class="metric-main">240</div>
+    <p>Total Citations</p>
+
+    <div class="metric-details">
+      <div>
+        <strong>4</strong>
+        <span>h-index</span>
+      </div>
+      <div>
+        <strong>2</strong>
+        <span>i10-index</span>
+      </div>
+    </div>
+
+    <a href="https://scholar.google.com/citations?user=_8IoUl0AAAAJ"
+       target="_blank" rel="noopener noreferrer">
+       View Google Scholar Profile ↗
+    </a>
+  </div>
+
+</div>
+
+<p class="metrics-note">
+  Citation metrics retrieved from Scopus and Google Scholar.
+  Figures are subject to change as publications receive new citations.
+</p>
+
+
 ## Research Interests
 
 My research interests include the following areas:
