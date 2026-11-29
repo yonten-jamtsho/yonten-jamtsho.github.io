@@ -522,3 +522,36 @@
   }
 }
 
+
+/* ==========================================================================
+   GLOBAL PAGE TYPOGRAPHY - ACADEMIC PORTFOLIO
+   ========================================================================== */
+
+/* Main page headings */
+.page__content {
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #012379;
+  }
+
+  /* Body text */
+  p, li {
+    color: #222831;
+  }
+
+  /* Bold text */
+  strong, b {
+    color: #012379;
+  }
+
+  /* Links */
+  a {
+    color: #3E6DBD;
+
+    &:hover {
+      color: #F68218;
+    }
+  }
+}
+
+
