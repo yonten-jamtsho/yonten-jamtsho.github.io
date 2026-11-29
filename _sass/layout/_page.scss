@@ -1,3 +1,4 @@
+
 /* ==========================================================================
    SINGLE PAGE/POST
    ========================================================================== */
@@ -37,6 +38,7 @@
 .page__title {
   margin-top: 0;
   line-height: 1;
+  color: var(--global-base-color);
 
   & + .page__meta {
     margin-top: -0.5em;
@@ -59,11 +61,10 @@
     font-size: 1em;
   }
 
-  /* paragraph indents */
+  /* Paragraph spacing */
   p {
     margin: 0 0 $indent-var;
 
-    /* sibling indentation*/
     @if $paragraph-indent == true {
       & + p {
         text-indent: $indent-var;
@@ -100,7 +101,7 @@
     font-size: $type-size-6;
   }
 
-  /* blockquote citations */
+  /* Blockquote citations */
   blockquote + .small {
     margin-top: -1.5em;
     padding-left: 1.25rem;
@@ -233,8 +234,9 @@
   }
 }
 
-/*
-   Social sharing
+
+/* ==========================================================================
+   SOCIAL SHARING
    ========================================================================== */
 
 .page__share {
@@ -263,8 +265,8 @@
 }
 
 
-/*
-   Page meta
+/* ==========================================================================
+   PAGE META
    ========================================================================== */
 
 .page__meta {
@@ -289,8 +291,8 @@
 }
 
 
-/*
-   Page taxonomy
+/* ==========================================================================
+   PAGE TAXONOMY
    ========================================================================== */
 
 .page__taxonomy {
@@ -319,8 +321,8 @@
 }
 
 
-/*
-   Comments
+/* ==========================================================================
+   COMMENTS
    ========================================================================== */
 
 .page__comments {
@@ -415,8 +417,8 @@
 }
 
 
-/*
-   Related
+/* ==========================================================================
+   RELATED CONTENT
    ========================================================================== */
 
 .page__related {
@@ -443,7 +445,9 @@
 }
 
 
-/* Research Impact and Citation Metrics */
+/* ==========================================================================
+   RESEARCH IMPACT AND CITATION METRICS
+   ========================================================================== */
 
 .research-metrics {
   display: grid;
@@ -454,36 +458,36 @@
 
 .metric-card {
   padding: 22px;
-  background: #f7f9fc;
-  border: 1px solid #dce5f2;
-  border-top: 4px solid #012379;
+  background: var(--global-code-background-color);
+  border: 1px solid var(--global-border-color);
+  border-top: 4px solid var(--global-base-color);
   border-radius: 8px;
 
   h3 {
-    color: #012379;
+    color: var(--global-base-color);
     margin-top: 0;
   }
 
   .metric-main {
     font-size: 2.5em;
     font-weight: 700;
-    color: #012379;
+    color: var(--global-base-color);
     line-height: 1.2;
   }
 
   > p {
     margin-top: 4px;
-    color: #64748b;
+    color: var(--global-text-color-light);
   }
 
   a {
     display: inline-block;
     margin-top: 15px;
-    color: #012379;
+    color: var(--global-link-color);
     font-weight: 600;
 
     &:hover {
-      color: #F68218;
+      color: var(--global-link-color-hover);
     }
   }
 }
@@ -501,18 +505,18 @@
 
   strong {
     font-size: 1.3em;
-    color: #012379;
+    color: var(--global-base-color);
   }
 
   span {
     font-size: 0.8em;
-    color: #64748b;
+    color: var(--global-text-color-light);
   }
 }
 
 .metrics-note {
   font-size: 0.8em;
-  color: #64748b;
+  color: var(--global-text-color-light);
   font-style: italic;
 }
 
@@ -524,48 +528,32 @@
 
 
 /* ==========================================================================
-   GLOBAL PAGE TYPOGRAPHY - ACADEMIC PORTFOLIO
+   GLOBAL ACADEMIC PORTFOLIO TYPOGRAPHY
    ========================================================================== */
 
-/* Main page headings */
+.page__title {
+  color: var(--global-base-color);
+}
+
 .page__content {
 
   h1, h2, h3, h4, h5, h6 {
-    color: #012379;
+    color: var(--global-base-color);
   }
 
-  /* Body text */
-  p, li {
-    color: #222831;
+  p, li, dl {
+    color: var(--global-text-color);
   }
 
-  /* Bold text */
   strong, b {
-    color: #012379;
+    color: var(--global-base-color);
   }
 
-  /* Links */
   a {
-    color: #3E6DBD;
+    color: var(--global-link-color);
 
     &:hover {
-      color: #F68218;
+      color: var(--global-link-color-hover);
     }
   }
 }
-
-/* Main page title */
-.page__title {
-  color: #012379 !important;
-}
-
-/* All content headings */
-.page__content h1,
-.page__content h2,
-.page__content h3,
-.page__content h4,
-.page__content h5,
-.page__content h6 {
-  color: #012379;
-}
-
