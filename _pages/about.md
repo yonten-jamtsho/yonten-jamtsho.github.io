@@ -16,7 +16,6 @@ My academic work encompasses teaching, research, student supervision and the app
 <h2>Research Impact and Citation Metrics</h2>
 
 <div class="research-metrics">
-
   <div class="metric-card">
     <h3>Scopus</h3>
     <div class="metric-main">158</div>
@@ -56,7 +55,6 @@ My academic work encompasses teaching, research, student supervision and the app
        View Google Scholar Profile ↗
     </a>
   </div>
-
 </div>
 
 ## Research Interests
