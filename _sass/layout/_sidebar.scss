@@ -37,10 +37,10 @@
     }
   }
 
-  @include breakpoint($x-large) {
-    max-width: $sidebar-link-max-width;
-    padding-right: 0;
-  }
+@include breakpoint($x-large) {
+  max-width: 280px;
+  padding-right: 10px;
+}
 
   h2, h3, h4, h5, h6 {
     margin-bottom: 0;
@@ -307,12 +307,12 @@
 
  li {
   white-space: normal;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 a {
   overflow-wrap: anywhere;
-  line-height: 1.5;
+    word-break: normal;
 }
 
   a {
