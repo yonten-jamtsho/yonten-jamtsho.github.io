@@ -27,14 +27,6 @@ My academic work encompasses teaching, research, student supervision and the app
         <strong>149</strong>
         <span>Cited Documents</span>
       </div>
-      <div>
-        <strong>3</strong>
-        <span>Documents</span>
-      </div>
-      <div>
-        <strong>3</strong>
-        <span>h-index</span>
-      </div>
     </div>
 
     <a href="https://www.scopus.com/authid/detail.uri?authorId=57212500733"
@@ -66,12 +58,6 @@ My academic work encompasses teaching, research, student supervision and the app
   </div>
 
 </div>
-
-<p class="metrics-note">
-  Citation metrics retrieved from Scopus and Google Scholar.
-  Figures are subject to change as publications receive new citations.
-</p>
-
 
 ## Research Interests
 
