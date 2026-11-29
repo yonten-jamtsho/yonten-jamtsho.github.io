@@ -11,7 +11,7 @@ My teaching experience includes undergraduate courses in computer science, with 
 ## Courses Taught
 ### Autumn 2025
 **Applied Data Structures and Algorithms**
-- Programme: BSc in Computer Science (AI Development and Data Science)
+- Programme: Bachelor of Computer Science (AI Development and Data Science)
 
 ### Spring 2025
 **Competitive Programming**
@@ -26,11 +26,11 @@ My teaching experience includes undergraduate courses in computer science, with 
 - Programme: Bachelor of Computer Science
 
 **Advanced Deep Learning**
-- Programme: BSc in Computer Science (AI Development and Data Science)
+- Programme: Bachelor of Computer Science (AI Development and Data Science)
 
 ### Autumn 2023
 **Deep Learning**
-- Programme: BSc in Computer Science and Bachelor of Computer Science (AI Development and Data Science)
+- Programme: Bachelor of Computer Science (AI Development and Data Science)
 
 ### Spring 2023
 **Front End Web Development II**
