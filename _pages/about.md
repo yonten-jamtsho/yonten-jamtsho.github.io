@@ -12,8 +12,6 @@ I am an academic at **Gyalpozhing College of Information Technology (GCIT), Roya
 
 My academic work encompasses teaching, research, student supervision and the application of computing technologies to address practical challenges. I am particularly interested in developing intelligent, data-driven solutions through artificial intelligence and computational approaches.
 
-
-
 <h2>Research Impact and Citation Metrics</h2>
 
 <div class="research-metrics">
