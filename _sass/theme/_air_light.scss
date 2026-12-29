@@ -1,36 +1,37 @@
+
 /* ==========================================================================
    AIR THEME - LIGHT VERSION
-   GCIT Academic Portfolio Colour Customisation
+   MODERN ACADEMIC & RESEARCH PORTFOLIO
    ========================================================================== */
 
-/* Primary colours */
-$primary-color              : #012379;
-$dark-primary-color         : mix(#000, $primary-color, 40%);
-$darker-primary-color       : mix(#000, $primary-color, 60%);
-$light-primary-color        : mix(#fff, $primary-color, 75%);
+/* Primary colours - Academic Navy */
+$primary-color              : #17365D;
+$dark-primary-color         : mix(#000, $primary-color, 35%);
+$darker-primary-color       : mix(#000, $primary-color, 55%);
+$light-primary-color        : mix(#fff, $primary-color, 88%);
 
 /* Background and text colours */
 $background                 : #ffffff;
-$background-light           : #f7f9fc;
-$background-lighter         : #eef4fb;
-$text                       : #222831;
+$background-light           : #F8FAFC;
+$background-lighter         : #F1F5F9;
+$text                       : #263445;
 
-/* Links */
-$link                       : #012379;
-$link-dark                  : #00164d;
-$link-light                 : #3E6DBD;
-$footer                     : #f7f9fc;
+/* Links - Teal accent */
+$link                       : #087E8B;
+$link-dark                  : #06636D;
+$link-light                 : #3196A0;
+$footer                     : #F8FAFC;
 
 /* Site accent colours */
-$danger-color               : #ee5f5b;
-$info-color                 : #1280B0;
-$notice-color               : #7a8288;
-$success-color              : #74B444;
-$warning-color              : #F68218;
+$danger-color               : #DC5555;
+$info-color                 : #2585B5;
+$notice-color               : #64748B;
+$success-color              : #27845B;
+$warning-color              : #D97706;
 
 /* Other basic settings */
-$border-radius              : 6px;
-$box-shadow                 : 0 2px 6px rgba(1, 35, 121, 0.08);
+$border-radius              : 8px;
+$box-shadow                 : 0 2px 8px rgba(23, 54, 93, 0.06);
 $global-transition          : all 0.2s ease-in-out;
 $masthead-height            : 70px;
 $navicon-width              : 28px;
@@ -43,17 +44,24 @@ $sidebar-screen-min-width   : 1024px;
     --global-base-color                 : #{$primary-color};
     --global-bg-color                   : #{$background};
     --global-footer-bg-color            : #{$footer};
-    --global-border-color               : #{$light-primary-color};
-    --global-dark-border-color          : #{$background-light};
-    --global-code-background-color      : #f3f6fa;
+
+    --global-border-color               : #DCE4ED;
+    --global-dark-border-color          : #E8EDF3;
+
+    --global-code-background-color      : #F1F5F9;
     --global-code-text-color            : #{$darker-primary-color};
-    --global-fig-caption-color          : #{$light-primary-color};
+
+    --global-fig-caption-color          : #64748B;
+
     --global-link-color                 : #{$link};
-    --global-link-color-hover           : #F68218;
-    --global-link-color-visited         : #{$link-light};
-    --global-masthead-link-color        : #{$text};
-    --global-masthead-link-color-hover  : #F68218;
+    --global-link-color-hover           : #06636D;
+    --global-link-color-visited         : #3196A0;
+
+    --global-masthead-link-color        : #{$primary-color};
+    --global-masthead-link-color-hover  : #087E8B;
+
     --global-text-color                 : #{$text};
-    --global-text-color-light           : #64748b;
-    --global-thead-color                : #{$background-lighter};
+    --global-text-color-light           : #64748B;
+
+    --global-thead-color                : #F1F5F9;
 }
