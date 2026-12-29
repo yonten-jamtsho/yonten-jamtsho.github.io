@@ -455,3 +455,108 @@
     }
   }
 }
+
+
+/* ==========================================================================
+   MODERN ACADEMIC - NAVIGATION CUSTOMISATION
+   ========================================================================== */
+
+/* Main navigation */
+.greedy-nav {
+  background: #ffffff;
+  border-bottom: 1px solid #E2E8F0;
+
+  a,
+  #theme-toggle > button {
+    color: #17365D;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      color: #087E8B;
+    }
+  }
+
+  /* Navigation underline */
+  .visible-links {
+
+    a:before {
+      background: #087E8B;
+      height: 3px;
+      border-radius: 3px;
+    }
+
+    a:hover:before {
+      transform: scaleX(1);
+    }
+
+    /* Active navigation item */
+    li.active > a,
+    li > a.active,
+    a[aria-current="page"] {
+      color: #087E8B;
+      font-weight: 700;
+
+      &:before {
+        background: #087E8B;
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  /* Mobile navigation menu */
+  .hidden-links {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(23, 54, 93, 0.10);
+
+    a {
+      color: #17365D;
+
+      &:hover {
+        color: #087E8B;
+        background: #F1F5F9;
+      }
+    }
+  }
+}
+
+/* Breadcrumbs */
+.breadcrumbs {
+  color: #64748B;
+
+  a {
+    color: #087E8B;
+  }
+}
+
+/* Pagination */
+.pagination {
+  a:hover {
+    border-color: #087E8B;
+  }
+}
+
+/* Table of contents */
+.toc {
+  background: #ffffff;
+  border-color: #E2E8F0;
+
+  .nav__title {
+    background: #17365D;
+  }
+}
+
+/* Sidebar navigation */
+.nav__list {
+  a:hover {
+    color: #087E8B;
+  }
+
+  .active {
+    background: #17365D;
+    color: #ffffff;
+  }
+}
+
