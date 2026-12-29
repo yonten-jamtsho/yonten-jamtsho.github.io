@@ -1,3 +1,4 @@
+
 /* ==========================================================================
    Various functions that we want to use within the template
    ========================================================================== */
@@ -9,187 +10,273 @@
 const PLOTLY_URL = "https://cdn.jsdelivr.net/npm/plotly.js@3.6.0/dist/plotly.min.js";
 const MERMAID_URL = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
 
-// Detect OS/browser preference
-const browserPref = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+/* ==========================================================================
+   THEME MANAGEMENT
+   ========================================================================== */
 
-// Determine the computed theme, which can be "dark" or "light".
+// Determine the computed theme.
+// Light mode is the default across all devices.
+// Dark mode is enabled only when explicitly selected.
 function determineComputedTheme() {
-  // Determine the expected state of the theme toggle, which can be "dark", "light", or default "system"
   let themeSetting = localStorage.getItem("theme");
-  themeSetting = (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") ? "system" : themeSetting;
 
-  // Return the setting if set, or use the browser preference
-  if (themeSetting != "system") {
-    return themeSetting;
+  if (themeSetting !== "dark" && themeSetting !== "light") {
+    themeSetting = "light";
   }
-  return browserPref ? "dark" : "light";
+
+  return themeSetting;
 }
 
-// Set the theme on page load or when explicitly called. Without an argument the
-// theme is the stored preference or, failing that, the OS/browser preference.
+// Apply the selected theme.
 function setTheme(theme) {
   const use_theme = theme || determineComputedTheme();
 
   if (use_theme === "dark") {
     $("html").attr("data-theme", "dark");
     $("#theme-icon").removeClass("fa-sun").addClass("fa-moon");
-  } else if (use_theme === "light") {
+  } else {
     $("html").removeAttr("data-theme");
     $("#theme-icon").removeClass("fa-moon").addClass("fa-sun");
   }
 }
 
-// Toggle the theme manually
+// Toggle the theme manually.
 function toggleTheme() {
   const current_theme = $("html").attr("data-theme");
   const new_theme = current_theme === "dark" ? "light" : "dark";
+
   localStorage.setItem("theme", new_theme);
+
   setTheme(new_theme);
+
   redrawPlotly();
 }
 
-// Defer the loading of Mermaid to only if there is a field on the page to be rendered
+/* ==========================================================================
+   MERMAID INTEGRATION
+   ========================================================================== */
+
+// Load Mermaid only when Mermaid code blocks exist.
 let mermaidElements = document.querySelectorAll("pre>code.language-mermaid");
+
 if (mermaidElements.length > 0) {
   document.addEventListener("readystatechange", function() {
-    // Append the Mermaid module to the DOM
+
+    if (document.readyState !== "complete") {
+      return;
+    }
+
+    // Append the Mermaid module to the DOM.
     const moduleScript = document.createElement('script');
+
     moduleScript.type = 'module';
+
     moduleScript.textContent = `
       import mermaid from '${MERMAID_URL}';
       mermaid.initialize({startOnLoad:true, theme:'default'});
       await mermaid.run({querySelector:'code.language-mermaid'});
     `;
+
     document.body.appendChild(moduleScript);
   });
 }
 
 /* ==========================================================================
-   Plotly integration script so that Markdown codeblocks will be rendered
+   PLOTLY INTEGRATION
    ========================================================================== */
 
-// Read the Plotly data from the code block, hide it, and render the chart as new node. This allows for the
-// JSON data to be retrieve when the theme is switched. The listener should only be added if the data is
-// actually present on the page.
-//
-// NOTE that plotlyDarkLayout and plotlyLightLayout will be exposed in the minimized file
+// Read Plotly data from code blocks and render charts.
 let plotlyElements = document.querySelectorAll("pre>code.language-plotly");
+
 if (plotlyElements.length > 0) {
+
   document.addEventListener("readystatechange", function() {
-    // Return if not ready
+
     if (document.readyState !== "complete") {
       return;
     }
 
-    // Prepare to load Plotly from the CDN
+    // Load Plotly from CDN.
     const script = document.createElement('script');
+
     script.src = PLOTLY_URL;
     script.async = true;
 
-    // Once loaded, update the page elements to work with it
+    // Render charts after Plotly loads.
     script.onload = function() {
+
       plotlyElements.forEach(function(elem) {
-        // Parse the Plotly JSON data and hide it
+
         let jsonData = JSON.parse(elem.textContent);
+
         elem.parentElement.classList.add("hidden");
 
-        // Add the Plotly node
         let chartElement = document.createElement("div");
+
         elem.parentElement.after(chartElement);
 
-        // Set the theme for the plot and render it
-        const theme = (determineComputedTheme() === "dark") ? plotlyDarkLayout : plotlyLightLayout;
+        const theme = determineComputedTheme() === "dark"
+          ? plotlyDarkLayout
+          : plotlyLightLayout;
+
         if (jsonData.layout) {
-          jsonData.layout.template = (jsonData.layout.template) ? { ...theme, ...jsonData.layout.template } : theme;
+          jsonData.layout.template =
+            jsonData.layout.template
+              ? { ...theme, ...jsonData.layout.template }
+              : theme;
         } else {
           jsonData.layout = { template: theme };
         }
-        Plotly.react(chartElement, jsonData.data, jsonData.layout);
-      });
-    }
 
-    // Add the script to the document
+        Plotly.react(chartElement, jsonData.data, jsonData.layout);
+
+      });
+    };
+
     document.head.appendChild(script);
+
   });
 }
 
+// Redraw Plotly charts when the theme changes.
 function redrawPlotly() {
+
+  if (typeof Plotly === "undefined") {
+    return;
+  }
+
   plotlyElements.forEach(function(elem) {
-    // Parse the Plotly JSON data
+
     let jsonData = JSON.parse(elem.textContent);
 
-    // Get the Plotly node
     let chartElement = $(elem).parent().next().get(0);
 
-    // Set the theme for the plot and render it
-    const theme = (determineComputedTheme() === "dark") ? plotlyDarkLayout : plotlyLightLayout;
+    if (!chartElement) {
+      return;
+    }
+
+    const theme = determineComputedTheme() === "dark"
+      ? plotlyDarkLayout
+      : plotlyLightLayout;
+
     if (jsonData.layout) {
-      jsonData.layout.template = (jsonData.layout.template) ? { ...theme, ...jsonData.layout.template } : theme;
+      jsonData.layout.template =
+        jsonData.layout.template
+          ? { ...theme, ...jsonData.layout.template }
+          : theme;
     } else {
       jsonData.layout = { template: theme };
     }
+
     Plotly.react(chartElement, jsonData.data, jsonData.layout);
+
   });
 }
 
 /* ==========================================================================
-   Actions that should occur when the page has been fully loaded
+   PAGE INITIALISATION
    ========================================================================== */
 
 $(document).ready(function () {
-  // Kramdown supplies the permalink; move it after the heading when scripts run.
-  document.querySelectorAll(":is(.page__content, .archive) :is(h1, h2, h3, h4, h5, h6)[id]").forEach(heading => {
+
+  // Move heading permalinks after headings.
+  document.querySelectorAll(
+    ":is(.page__content, .archive) :is(h1, h2, h3, h4, h5, h6)[id]"
+  ).forEach(heading => {
+
     const link = heading.firstElementChild;
-    if (link && link.matches("a[href^='#']:empty") && link.getAttribute("href") === "#" + heading.id) {
+
+    if (
+      link &&
+      link.matches("a[href^='#']:empty") &&
+      link.getAttribute("href") === "#" + heading.id
+    ) {
       link.classList.add("heading-permalink");
       link.setAttribute("aria-label", "Permalink");
       heading.appendChild(link);
     }
+
   });
 
-  // SCSS SETTINGS - These should be the same as the settings in the relevant files
-  const scssLarge = 925;          // pixels, from /_sass/_themes.scss
-  const scssMastheadHeight = 70;  // pixels, from the current theme (e.g., /_sass/theme/_default.scss)
+  // SCSS SETTINGS.
+  const scssLarge = 925;
+  const scssMastheadHeight = 70;
 
-  // If the user hasn't chosen a theme, follow the OS preference
+  /* ------------------------------------------------------------------------
+     THEME INITIALISATION
+     ------------------------------------------------------------------------ */
+
+  // Apply saved preference or default to light mode.
   setTheme();
-  window.matchMedia('(prefers-color-scheme: dark)')
-        .addEventListener("change", (e) => {
-          if (!localStorage.getItem("theme")) {
-            setTheme(e.matches ? "dark" : "light");
-          }
-        });
 
-  // Enable the theme toggle
+  // Do not automatically follow the operating system's theme.
+  // Users can manually switch using the theme toggle.
+
+  // Enable the theme toggle.
   $('#theme-toggle').on('click', toggleTheme);
 
-  // Enable the sticky footer
+  /* ------------------------------------------------------------------------
+     STICKY FOOTER
+     ------------------------------------------------------------------------ */
+
+  var didResize = false;
+
   var bumpIt = function () {
+
     $("body").css("padding-bottom", "0");
-    $("body").css("margin-bottom", $(".page__footer").outerHeight(true));
-  }
+
+    $("body").css(
+      "margin-bottom",
+      $(".page__footer").outerHeight(true)
+    );
+
+  };
+
   $(window).resize(function () {
     didResize = true;
   });
+
   setInterval(function () {
+
     if (didResize) {
+
       didResize = false;
+
       bumpIt();
-    }}, 250);
-  var didResize = false;
+
+    }
+
+  }, 250);
+
   bumpIt();
 
-  // Follow menu drop down
+  /* ------------------------------------------------------------------------
+     FOLLOW MENU DROPDOWN
+     ------------------------------------------------------------------------ */
+
   $(".author__urls-wrapper button").on("click", function () {
+
     $(".author__urls").fadeToggle("fast", function () { });
+
     $(".author__urls-wrapper button").toggleClass("open");
+
   });
 
-  // Restore the follow menu if toggled on a window resize
+  /* ------------------------------------------------------------------------
+     RESTORE FOLLOW MENU ON WINDOW RESIZE
+     ------------------------------------------------------------------------ */
+
   jQuery(window).on('resize', function () {
-    if ($('.author__urls.social-icons').css('display') == 'none' && $(window).width() >= scssLarge) {
-      $(".author__urls").css('display', 'block')
+
+    if (
+      $('.author__urls.social-icons').css('display') == 'none' &&
+      $(window).width() >= scssLarge
+    ) {
+
+      $(".author__urls").css('display', 'block');
+
     }
+
   });
 
 });
