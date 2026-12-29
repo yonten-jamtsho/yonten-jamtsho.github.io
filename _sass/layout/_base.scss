@@ -365,3 +365,159 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, a,
       display: none;
     }
   }
+
+
+
+/* ==========================================================================
+   MODERN ACADEMIC - GLOBAL DESIGN CUSTOMISATION
+   ========================================================================== */
+
+/* Global page appearance */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F8FAFC;
+  color: #263445;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+               "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.75;
+  letter-spacing: 0.005em;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: #17365D;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+               "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 750;
+}
+
+h2 {
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+/* Paragraphs */
+p {
+  color: #334155;
+  line-height: 1.8;
+  margin-bottom: 1.4em;
+}
+
+/* Links */
+a {
+  color: #087E8B;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    color: #06636D;
+    text-decoration: none;
+  }
+}
+
+/* Horizontal separators */
+hr {
+  border-top: 1px solid #E2E8F0;
+  margin: 2em 0;
+}
+
+/* Blockquotes */
+blockquote {
+  border-left: 4px solid #087E8B;
+  background: #F1F5F9;
+  padding: 1em 1.25em;
+  border-radius: 0 8px 8px 0;
+  color: #475569;
+}
+
+/* Images */
+figure img {
+  border-radius: 10px;
+}
+
+/* Code blocks */
+pre {
+  border-radius: 8px;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  border: 1px solid #E2E8F0;
+}
+
+thead {
+  background: #F1F5F9;
+}
+
+th {
+  color: #17365D;
+  font-weight: 700;
+}
+
+th, td {
+  border-bottom: 1px solid #E2E8F0;
+  padding: 0.75em;
+}
+
+/* Selection colour */
+::selection {
+  background: #D5EEEC;
+  color: #17365D;
+}
+
+/* Keyboard focus */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #087E8B;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   DARK MODE SUPPORT
+   ========================================================================== */
+
+html[data-theme="dark"] body {
+  background-color: #101D30;
+  color: #E8EEF5;
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6 {
+  color: #E8EEF5;
+}
+
+html[data-theme="dark"] p {
+  color: #CBD5E1;
+}
+
+html[data-theme="dark"] a {
+  color: #65C9C1;
+
+  &:hover {
+    color: #9ADBD5;
+  }
+}
+
+html[data-theme="dark"] blockquote {
+  background: #1B2B42;
+  color: #CBD5E1;
+}
